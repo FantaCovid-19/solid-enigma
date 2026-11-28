@@ -1,0 +1,13 @@
+# Rust compiled files
+debug/
+target/
+
+# Backup files rustfmt
+**/*.rs.bk
+
+# Log files
+logs/
+
+# Environment files
+.env
+!.env.example
