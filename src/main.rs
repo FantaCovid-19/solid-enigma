@@ -1,3 +1,4 @@
+mod client;
 mod config;
 
 use clap::{Args, Parser, Subcommand};
@@ -43,9 +44,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Some(Commands::Generate(args)) => {
       println!("Command '{}' generated in category '{}'.", args.name, args.category);
     }
-    Some(Commands::Start) => {
-      println!("Starting the bot...");
-    }
+    Some(Commands::Start) => client::start().await,
     None => {
       println!("No subcommand was used. Use --help for more information.");
     }
