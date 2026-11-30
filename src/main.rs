@@ -1,3 +1,5 @@
+mod config;
+
 use clap::{Args, Parser, Subcommand};
 
 #[derive(Parser)]
@@ -16,7 +18,7 @@ enum Commands {
 }
 
 #[derive(Args)]
-struct GenerateCommand {
+pub struct GenerateCommand {
   name: String,
 
   #[arg(short, long)]
@@ -35,6 +37,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
       println!("Help command executed");
     }
     Some(Commands::CheckConfig) => {
+      config::Config::load_from_file("Config.toml")?;
       println!("Configuration file is valid.");
     }
     Some(Commands::Generate(args)) => {
