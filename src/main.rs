@@ -1,5 +1,6 @@
 mod client;
 mod config;
+mod utilities;
 
 use clap::{Args, Parser, Subcommand};
 
@@ -15,7 +16,6 @@ enum Commands {
   Help,
   CheckConfig,
   Generate(GenerateCommand),
-  Start,
 }
 
 #[derive(Args)]
@@ -44,10 +44,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Some(Commands::Generate(args)) => {
       println!("Command '{}' generated in category '{}'.", args.name, args.category);
     }
-    Some(Commands::Start) => client::start().await,
-    None => {
-      println!("No subcommand was used. Use --help for more information.");
-    }
+    None => client::start().await,
   }
 
   Ok(())
