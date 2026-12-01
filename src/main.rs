@@ -1,5 +1,7 @@
 mod client;
+mod commands;
 mod config;
+mod handlers;
 mod utilities;
 
 use clap::{Args, Parser, Subcommand};
