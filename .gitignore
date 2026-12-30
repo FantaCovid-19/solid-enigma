@@ -11,3 +11,6 @@ logs/
 # Environment files
 .env
 !.env.example
+
+# IDE files
+.vscode/
