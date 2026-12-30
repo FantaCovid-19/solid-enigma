@@ -8,7 +8,7 @@ impl Default for BotConfig {
   fn default() -> Self {
     Self {
       prefix: "!".to_string(),
-      default_locale: "en".to_string(),
+      default_locale: "en-US".to_string(),
     }
   }
 }
