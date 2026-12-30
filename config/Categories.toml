@@ -1,0 +1,4 @@
+[categories.utility]
+name = "Utility"
+description = "Commands that provide utility functions."
+commands = ["ping", "help"]
