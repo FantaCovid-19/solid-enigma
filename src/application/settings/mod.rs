@@ -1,7 +1,8 @@
+mod app;
 mod bot;
 mod categories;
-mod config;
+mod validation;
 
+pub use app::AppConfig;
 pub use bot::BotConfig;
 pub use categories::CategoryConfig;
-pub use config::AppConfig;

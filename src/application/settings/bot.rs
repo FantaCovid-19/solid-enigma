@@ -1,13 +1,4 @@
-use serde::Deserialize;
-
-#[derive(Debug, Deserialize, Default)]
-#[serde(default)]
-pub struct BotFile {
-  pub bot: BotConfig,
-}
-
-#[derive(Debug, Deserialize)]
-#[serde(default)]
+#[derive(Debug)]
 pub struct BotConfig {
   pub prefix: String,
   pub default_locale: String,
