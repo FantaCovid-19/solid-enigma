@@ -1,6 +1,6 @@
 use crate::{
   adapters::discord::{data::ConfigKey, handlers::Handler},
-  config::AppConfig,
+  application::settings::AppConfig,
 };
 use serenity::{Client, prelude::GatewayIntents};
 use std::time::Duration;

@@ -1,4 +1,4 @@
-use crate::config::AppConfig;
+use crate::application::settings::AppConfig;
 use serenity::prelude::TypeMapKey;
 
 pub struct ConfigKey;

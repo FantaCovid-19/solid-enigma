@@ -1,7 +1,8 @@
 mod adapters;
+mod application;
 mod bootstrap;
 mod config;
-mod shared;
+mod infrastructure;
 
 rust_i18n::i18n!("locales", fallback = "en");
 
