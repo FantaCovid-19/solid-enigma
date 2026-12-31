@@ -1,0 +1,10 @@
+_version: 1
+
+commands:
+  ping:
+    name: "ping"
+    description: "Muestra la latencia de la pasarela del bot."
+    response: "Pong! Latencia del gateway: %{latency} ms"
+    unavailable: "Pong! La latencia del gateway no está disponible."
+
+  unavailable: "Este comando no está disponible."
