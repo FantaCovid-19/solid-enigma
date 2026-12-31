@@ -2,18 +2,19 @@ use crate::adapters::discord::commands::{Invocation, InvocationMode, all, find};
 use rust_i18n::t;
 use serenity::{
   builder::{CreateInteractionResponse, CreateInteractionResponseMessage},
+  http::Http,
   model::application::{Command, CommandInteraction},
   prelude::Context,
 };
 
-pub async fn register(ctx: &Context) -> serenity::Result<()> {
+pub async fn register(http: &Http) -> serenity::Result<()> {
   let definitions = all()
     .into_iter()
     .filter(|cmd| cmd.metadata().supports_slash)
     .map(|cmd| cmd.register())
     .collect();
 
-  Command::set_global_commands(&ctx.http, definitions).await?;
+  Command::set_global_commands(http, definitions).await?;
   Ok(())
 }
 

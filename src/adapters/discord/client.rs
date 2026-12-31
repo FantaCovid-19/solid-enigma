@@ -1,7 +1,8 @@
 use crate::{
   adapters::discord::{
+    commands::dispatch::slash,
     data::{ConfigKey, ShardManagerKey},
-    handlers::Handler,
+    handlers::DiscordEventHandler,
   },
   application::settings::AppConfig,
 };
@@ -11,7 +12,7 @@ use tokio::time::sleep;
 
 pub async fn start(config: AppConfig, token: String) -> serenity::Result<()> {
   let intents = GatewayIntents::GUILDS | GatewayIntents::GUILD_MESSAGES | GatewayIntents::DIRECT_MESSAGES | GatewayIntents::MESSAGE_CONTENT;
-  let mut client = Client::builder(&token, intents).event_handler(Handler).await?;
+  let mut client = Client::builder(&token, intents).event_handler(DiscordEventHandler).await?;
 
   let manager = client.shard_manager.clone();
 
@@ -20,6 +21,8 @@ pub async fn start(config: AppConfig, token: String) -> serenity::Result<()> {
     data.insert::<ConfigKey>(config);
     data.insert::<ShardManagerKey>(Arc::clone(&manager));
   }
+
+  slash::register(&client.http).await?;
 
   tokio::spawn(async move {
     loop {
